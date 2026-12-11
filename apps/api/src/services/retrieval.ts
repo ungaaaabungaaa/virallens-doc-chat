@@ -16,13 +16,18 @@ export interface RetrievedChunk {
 }
 
 const RRF_K = 60;
+const FTS_STOP_WORDS = new Set([
+  "a", "an", "and", "are", "as", "at", "be", "by", "for", "from",
+  "has", "have", "in", "is", "it", "of", "on", "or", "that", "the",
+  "this", "to", "was", "were", "what", "when", "where", "which", "who", "with",
+]);
 
 function sanitizeFtsQuery(query: string): string {
   const tokens = query
     .toLowerCase()
     .replace(/[^a-z0-9\s]/g, " ")
     .split(/\s+/)
-    .filter((t) => t.length > 1)
+    .filter((t) => t.length > 2 && !FTS_STOP_WORDS.has(t))
     .slice(0, 14);
   if (tokens.length === 0) return "";
   return tokens.map((t) => `"${t}"`).join(" OR ");

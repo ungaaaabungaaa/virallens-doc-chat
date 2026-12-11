@@ -1,9 +1,14 @@
 import { config } from "../config";
 
 const LOCAL_DIM = 256;
+const STOP_WORDS = new Set([
+  "a", "an", "and", "are", "as", "at", "be", "by", "for", "from",
+  "has", "have", "in", "is", "it", "of", "on", "or", "that", "the",
+  "this", "to", "was", "were", "what", "when", "where", "which", "who", "with",
+]);
 
 /**
- * Deterministic hashed bag-of-words / trigram embedding fallback so local dev
+ * Deterministic hashed bag-of-words embedding fallback so local dev
  * and automated tests work even without an external embedding API key.
  */
 function localHashEmbedding(text: string): Float32Array {
@@ -12,7 +17,7 @@ function localHashEmbedding(text: string): Float32Array {
     .toLowerCase()
     .replace(/[^a-z0-9\s]/g, " ")
     .split(/\s+/)
-    .filter((t) => t.length > 1);
+    .filter((t) => t.length > 2 && !STOP_WORDS.has(t));
 
   for (const tok of tokens) {
     let h = 2166136261;
