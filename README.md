@@ -2,7 +2,11 @@
 
 ![DocVault Overview](./docs/hero-illustration.png)
 
-> **Demo Video:** [Watch the live walkthrough (`docs/demo.mp4`)](https://github.com/ungaaaabungaaa/virallens-doc-chat/blob/main/docs/demo.mp4) (covers signup, table-aware upload, clickable citations, refusal on missing evidence, atomic v1→v2 replacement, hard delete, and the one decision I'd defend hardest).
+## Live Demo
+
+![DocVault Live Demo](./docs/demo.gif)
+
+*(Covers signup, table-aware upload, clickable citations, refusal on missing evidence, atomic v1→v2 replacement, hard delete, and the one decision I'd defend hardest. [Download HD MP4](./docs/demo.mp4))*
 
 A private, citation-backed RAG app built from scratch in TypeScript (**Next.js + Tailwind CSS** frontend, **Express + SQLite** backend). Anyone can sign up, upload PDFs/Markdown/CSV/text files, replace older versions, hard-delete files, and chat with grounded page-level citations.
 
